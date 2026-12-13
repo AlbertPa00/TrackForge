@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # 043 — trackforge-app: single-origin image (backend serves the built frontend).
 # Build from the REPO ROOT:  docker build -f apps/backend/Dockerfile -t trackforge .
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build
 # openssl: prisma's schema engine (migrate) and native deps link against it.
 RUN apk add --no-cache openssl && corepack enable && corepack prepare pnpm@9.15.0 --activate
 WORKDIR /src
@@ -23,7 +23,7 @@ RUN pnpm --filter backend db:generate \
 # runtime generate needed — but `prisma migrate deploy` still wants
 # prisma.config.ts (datasource url) + the schema/migrations in /out.
 
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS runtime
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS runtime
 ARG TF_VERSION=0.0.0-dev
 ARG TF_BUILD_DATE
 ARG TF_BUILD_NUMBER=1
